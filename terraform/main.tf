@@ -79,4 +79,17 @@ module "eks" {
 
   # Allow current caller (your IAM user/role) to manage the cluster
   enable_cluster_creator_admin_permissions = true
+
+  # kubectl access from a local machine
+  access_entries = {
+    local_admin = {
+      principal_arn = "arn:aws:iam::730335456971:user/Aadhimithirai"
+      policy_associations = {
+        admin = {
+          policy_arn   = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+          access_scope = { type = "cluster" }
+        }
+      }
+    }
+  }
 }
