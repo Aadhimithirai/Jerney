@@ -26,11 +26,11 @@ data "aws_iam_policy_document" "github_trust" {
       values   = ["sts.amazonaws.com"]
     }
 
-    # Only workflows running on main; pull requests and other branches are refused
+    # Only workflows running on adi-devops; pull requests and other branches are refused
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["${var.github_subject}:ref:refs/heads/main"]
+      values   = ["${var.github_subject}:ref:refs/heads/adi-devops"]
     }
   }
 }
